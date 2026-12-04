@@ -1,0 +1,26 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "defaultProvider": "openrouter",
+  "defaultModel": "moonshotai/kimi-k3.1-pro",
+  "defaultThinkingLevel": "low",
+  "theme": "claude-orca",
+  "tuiMode": "regular",
+  "quietStartup": "header",
+  "compaction": {
+    "enabled": true,
+    "modelOverrides": {
+      "openrouter/moonshotai/kimi-k3.1-pro": {
+        "reserveTokens": 917504,
+        "keepRecentTokens": 12000
+      }
+    }
+  },
+  "notices": {
+    "cacheMisses": true,
+    "compactionCosts": true
+  },
+  "codemode": {
+    "inlineBudget": 1000
+  },
+  "lastChangelogVersion": "1.8.0"
+}

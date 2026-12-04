@@ -1,0 +1,14 @@
+#!/bin/sh
+# Apps write into this repo through symlinks (OBS, Karabiner, ...), so a
+# credential can land in a tracked file without anyone typing it. Scan what is staged.
+# Enable once per clone:  git config core.hooksPath .githooks
+mise=$(command -v mise 2>/dev/null || echo "$HOME/.local/bin/mise")
+repo=$(git rev-parse --show-toplevel)
+config="$repo/.gitleaks.toml"
+if [ -x "$mise" ] && "$mise" which gitleaks >/dev/null 2>&1; then
+  exec "$mise" exec -- gitleaks git --config "$config" --pre-commit --staged --redact --no-banner
+elif command -v gitleaks >/dev/null 2>&1; then
+  exec gitleaks git --config "$config" --pre-commit --staged --redact --no-banner
+fi
+echo "pre-commit: gitleaks not installed (run \`mise install\` in this repo); commit blocked" >&2
+exit 1

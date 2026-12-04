@@ -1,0 +1,31 @@
+# Extra rules on top of gitleaks' defaults, for the shapes this repo's linked
+# configs can pick up later: Pi's models.json accepts a literal `apiKey`, MCP
+# clients send `Authorization: Bearer`, and a git remote or OBS browser source
+# can carry credentials inside a URL.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "literal-api-key"
+description = "A literal apiKey value; use $NAME interpolation instead of committing a key"
+regex = '''(?i)["']?api[_-]?key["']?\s*[:=]\s*["'][^$!\s][^"'\s]{11,}["']'''
+keywords = ["apikey", "api_key", "api-key"]
+
+[[rules]]
+id = "bearer-token"
+description = "Bearer token, as sent in an MCP server or HTTP header"
+regex = '''(?i)authorization["']?\s*[:=]\s*["']?bearer\s+[A-Za-z0-9._~+/=-]{16,}'''
+keywords = ["authorization", "bearer"]
+
+[[rules]]
+id = "url-credentials"
+description = "user:password inside a URL"
+regex = '''[a-z][a-z0-9+.-]*://[^/\s:@]{1,64}:[^/\s@]{8,}@'''
+keywords = ["://"]
+
+[allowlist]
+description = "Environment interpolation and obvious placeholders are not secrets"
+regexes = [
+  '''(?i)api[_-]?key["']?\s*[:=]\s*["'][$!]''',
+  '''(?i)["'](x{4,}|\*{4,}|redacted|placeholder|example|changeme|your[-_]?[a-z-]+)["']''',
+]

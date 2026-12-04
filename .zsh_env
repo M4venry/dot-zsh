@@ -1,0 +1,13 @@
+# Mise — also puts ~/.composer/vendor/bin (global Composer tools like `laravel`) on PATH,
+# via `_.path` in configs/mise/config.toml, next to the PHP it belongs to.
+eval "$("$HOME/.local/bin/mise" activate zsh)"
+
+# ~/.local/bin — where standalone installers put tools such as `mise`.
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+# Rust compile cache — only when sccache is installed (Brewfile), so a missing binary never breaks cargo.
+command -v sccache >/dev/null 2>&1 && export RUSTC_WRAPPER=sccache
+
+# Completions (OrbStack's own completions dir is added to fpath by ~/.zprofile)
+autoload -Uz compinit
+compinit

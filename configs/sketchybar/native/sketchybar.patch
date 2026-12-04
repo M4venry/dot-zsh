@@ -1,0 +1,287 @@
+diff --git a/src/bar.c b/src/bar.c
+index 88df424..302f0f3 100644
+--- a/src/bar.c
++++ b/src/bar.c
+@@ -516,6 +516,7 @@ void bar_set_hidden(struct bar* bar, bool hidden) {
+ static void bar_create_window(struct bar* bar) {
+   window_init(&bar->window);
+   window_open(&bar->window, bar_get_frame(bar));
++  window_set_click_through(&bar->window, g_bar_manager.click_through);
+   window_assign_mouse_tracking_area(&bar->window, bar->window.frame);
+   window_set_blur_radius(&bar->window, g_bar_manager.blur_radius);
+   if (!g_bar_manager.shadow) window_disable_shadow(&bar->window);
+diff --git a/src/bar_item.c b/src/bar_item.c
+index 0eb11aa..407e983 100644
+--- a/src/bar_item.c
++++ b/src/bar_item.c
+@@ -20,6 +20,8 @@ void bar_item_init(struct bar_item* bar_item, struct bar_item* default_item) {
+   bar_item->updates = true;
+   bar_item->updates_only_when_shown = false;
+   bar_item->selected = false;
++  bar_item->click_through = false;
++  bar_item->space_highlight = false;
+   bar_item->ignore_association = false;
+   bar_item->overrides_association = false;
+   bar_item->counter = 0;
+@@ -555,6 +557,7 @@ struct window* bar_item_get_window(struct bar_item* bar_item, uint32_t adid) {
+   if (!bar_item->windows[adid - 1]) {
+     struct window* window = window_create();
+     window_open(window, (CGRect){{g_nirvana.x, g_nirvana.y}, {1, 1}});
++    window_set_click_through(window, bar_item->click_through);
+     if (!bar_item->shadow) window_disable_shadow(window);
+     window_set_blur_radius(window, bar_item->blur_radius);
+     
+@@ -885,6 +888,8 @@ void bar_item_serialize(struct bar_item* bar_item, FILE* rsp) {
+                "\t\"type\": \"%s\",\n"
+                "\t\"geometry\": {\n"
+                "\t\t\"drawing\": \"%s\",\n"
++               "\t\t\"click_through\": \"%s\",\n"
++               "\t\t\"space_highlight\": \"%s\",\n"
+                "\t\t\"position\": \"%s\",\n"
+                "\t\t\"associated_space_mask\": %u,\n"
+                "\t\t\"associated_display_mask\": %u,\n"
+@@ -898,6 +903,8 @@ void bar_item_serialize(struct bar_item* bar_item, FILE* rsp) {
+                bar_item->name,
+                type,
+                format_bool(bar_item->drawing),
++               format_bool(bar_item->click_through),
++               format_bool(bar_item->space_highlight),
+                position,
+                bar_item->associated_space,
+                bar_item->associated_display,
+@@ -1068,6 +1075,25 @@ void bar_item_parse_set_message(struct bar_item* bar_item, char* message, FILE*
+       bar_item->updates = evaluate_boolean_state(token, bar_item->updates);
+       bar_item->updates_only_when_shown = false;
+     }
++  } else if (token_equals(property, "click_through")) {
++    bar_item->click_through = evaluate_boolean_state(get_token(&message),
++                                                    bar_item->click_through);
++    for (int i = 0; i < bar_item->num_windows; i++) {
++      if (bar_item->windows[i]) {
++        window_set_click_through(bar_item->windows[i], bar_item->click_through);
++      }
++    }
++  } else if (token_equals(property, "space_highlight")) {
++    bar_item->space_highlight = evaluate_boolean_state(get_token(&message),
++                                                      bar_item->space_highlight);
++    if (bar_item->space_highlight) {
++      bar_item->update_mask &= ~UPDATE_SPACE_CHANGE;
++      bar_item->icon.highlight = bar_item->selected;
++      background_set_enabled(&bar_item->background, bar_item->selected);
++      needs_refresh = true;
++    } else if (bar_item->type == BAR_COMPONENT_SPACE) {
++      bar_item->update_mask |= UPDATE_SPACE_CHANGE;
++    }
+   } else if (token_equals(property, PROPERTY_DRAWING)) {
+     needs_refresh = bar_item_set_drawing(bar_item,
+                                          evaluate_boolean_state(get_token(&message),
+diff --git a/src/bar_item.h b/src/bar_item.h
+index aaf881f..a093a67 100644
+--- a/src/bar_item.h
++++ b/src/bar_item.h
+@@ -29,6 +29,8 @@ struct bar_item {
+   bool updates_only_when_shown;
+   bool lazy;
+   bool selected;
++  bool click_through;
++  bool space_highlight;
+   bool mouse_over;
+   bool ignore_association;
+   bool overrides_association;
+diff --git a/src/bar_manager.c b/src/bar_manager.c
+index 66e4f74..cf63f15 100644
+--- a/src/bar_manager.c
++++ b/src/bar_manager.c
+@@ -13,6 +13,45 @@
+ 
+ extern void forced_front_app_event();
+ 
++// Give the already-authorized scroll-only Hammerspoon tap exact visible bar
++// bounds. Publish only geometry/visibility changes, never mouse events or ticks.
++static CFStringRef last_scroll_state;
++
++static CFStringRef bar_manager_scroll_state(struct bar_manager* manager) {
++  CFMutableStringRef state = CFStringCreateMutable(NULL, 0);
++  CFStringAppendFormat(state, NULL, CFSTR("{\"pid\":%d,\"regions\":["), getpid());
++  bool comma = false;
++  for (int i = 0; i < manager->bar_count; i++) {
++    struct bar* bar = manager->bars[i];
++    if (manager->sleeps || bar->hidden || !bar->shown || bar->sid < 1) continue;
++    struct window* window = &bar->window;
++    CFStringAppendFormat(state, NULL,
++      CFSTR("%s{\"x\":%.3f,\"y\":%.3f,\"w\":%.3f,\"h\":%.3f}"),
++      comma ? "," : "", window->origin.x, window->origin.y,
++      window->frame.size.width, window->frame.size.height);
++    comma = true;
++  }
++  CFStringAppend(state, CFSTR("]}"));
++  return state;
++}
++
++static void bar_manager_publish_scroll_state(struct bar_manager* manager) {
++  CFStringRef state = bar_manager_scroll_state(manager);
++  if (last_scroll_state && CFEqual(last_scroll_state, state)) {
++    CFRelease(state);
++    return;
++  }
++  if (last_scroll_state) CFRelease(last_scroll_state);
++  last_scroll_state = state;
++  const void* keys[] = { CFSTR("state") };
++  const void* values[] = { state };
++  CFDictionaryRef info = CFDictionaryCreate(NULL, keys, values, 1,
++    &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
++  CFNotificationCenterPostNotification(CFNotificationCenterGetDistributedCenter(),
++    CFSTR("local.sketchybar.scroll-regions"), NULL, info, true);
++  CFRelease(info);
++}
++
+ static CLOCK_CALLBACK(clock_handler) {
+   struct event event = { NULL, SHELL_REFRESH };
+   event_post(&event);
+@@ -36,6 +75,7 @@ void bar_manager_init(struct bar_manager* bar_manager) {
+   bar_manager->sleeps = false;
+   bar_manager->window_level = kCGBackstopMenuLevel;
+   bar_manager->topmost = false;
++  bar_manager->click_through = false;
+   bar_manager->notch_width = 200;
+   bar_manager->notch_offset = 0;
+   bar_manager->notch_display_height = 0;
+@@ -444,6 +484,7 @@ void bar_manager_refresh(struct bar_manager* bar_manager, bool forced) {
+   }
+ 
+   bar_manager_clear_needs_update(bar_manager);
++  bar_manager_publish_scroll_state(bar_manager);
+ }
+ 
+ void bar_manager_resize(struct bar_manager* bar_manager) {
+@@ -518,6 +559,15 @@ void bar_manager_update_space_components(struct bar_manager* bar_manager, bool f
+         else {
+           bar_item->updates = false;
+         }
++
++        // Draw the selection in this event transaction, without shell scripts.
++        if (bar_item->space_highlight
++            && (forced || bar_item->icon.highlight != bar_item->selected
++                || bar_item->background.enabled != bar_item->selected)) {
++          bar_item->icon.highlight = bar_item->selected;
++          background_set_enabled(&bar_item->background, bar_item->selected);
++          bar_item_needs_update(bar_item);
++        }
+       }
+     }
+   }
+@@ -1019,6 +1069,7 @@ void bar_manager_handle_system_will_sleep(struct bar_manager* bar_manager) {
+                                     NULL                                );
+   animator_destroy_display_link(&bar_manager->animator);
+   bar_manager->sleeps = true;
++  bar_manager_publish_scroll_state(bar_manager);
+ }
+ 
+ void bar_manager_handle_system_woke(struct bar_manager* bar_manager) {
+@@ -1061,6 +1112,8 @@ void bar_manager_handle_notification(struct bar_manager* bar_manager, struct not
+ }
+ 
+ void bar_manager_destroy(struct bar_manager* bar_manager) {
++  bar_manager->sleeps = true;
++  bar_manager_publish_scroll_state(bar_manager);
+   for (int i = 0; i < bar_manager->bar_item_count; i++) {
+     struct bar_item* bar_item = bar_manager->bar_items[i];
+     if (bar_item->event_port) {
+@@ -1098,6 +1151,7 @@ void bar_manager_serialize(struct bar_manager* bar_manager, FILE* rsp) {
+   fprintf(rsp, "{\n"
+                "%s\"position\": \"%s\",\n"
+                "%s\"topmost\": \"%s\",\n"
++               "%s\"click_through\": \"%s\",\n"
+                "%s\"sticky\": \"%s\",\n"
+                "%s\"hidden\": \"%s\",\n"
+                "%s\"shadow\": \"%s\",\n"
+@@ -1108,6 +1162,7 @@ void bar_manager_serialize(struct bar_manager* bar_manager, FILE* rsp) {
+                indent, bar_manager->position == POSITION_BOTTOM
+                                               ? "bottom" : "top",
+                indent, format_bool(bar_manager->topmost),
++               indent, format_bool(bar_manager->click_through),
+                indent, format_bool(bar_manager->sticky),
+                indent, format_bool(bar_manager->any_bar_hidden),
+                indent, format_bool(bar_manager->shadow),
+@@ -1118,6 +1173,12 @@ void bar_manager_serialize(struct bar_manager* bar_manager, FILE* rsp) {
+ 
+   background_serialize(&bar_manager->background, indent, rsp, false);
+ 
++  CFStringRef scroll_state = bar_manager_scroll_state(bar_manager);
++  char* scroll_json = cfstring_copy(scroll_state);
++  fprintf(rsp, ",\n%s\"scroll_state\": %s", indent, scroll_json);
++  free(scroll_json);
++  CFRelease(scroll_state);
++
+   fprintf(rsp, ",\n%s\"items\": [\n", indent);
+   for (int i = 0; i < bar_manager->bar_item_count; i++) {
+     fprintf(rsp, "%s\t \"%s\"", indent, bar_manager->bar_items[i]->name);
+diff --git a/src/bar_manager.h b/src/bar_manager.h
+index 95d124a..cd31d39 100644
+--- a/src/bar_manager.h
++++ b/src/bar_manager.h
+@@ -19,6 +19,7 @@ struct bar_manager {
+   bool sleeps;
+   bool shadow;
+   bool topmost;
++  bool click_through;
+   bool sticky;
+   bool font_smoothing;
+   bool any_bar_hidden;
+diff --git a/src/message.c b/src/message.c
+index 7400ae9..d519abb 100644
+--- a/src/message.c
++++ b/src/message.c
+@@ -405,6 +405,13 @@ static bool handle_domain_bar(FILE *rsp, struct token domain, char *message) {
+                                               evaluate_boolean_state(token,
+                                                                      g_bar_manager.topmost));
+     }
++  } else if (token_equals(command, "click_through")) {
++    g_bar_manager.click_through = evaluate_boolean_state(get_token(&message),
++                                                        g_bar_manager.click_through);
++    for (int i = 0; i < g_bar_manager.bar_count; i++) {
++      window_set_click_through(&g_bar_manager.bars[i]->window,
++                              g_bar_manager.click_through);
++    }
+   } else if (token_equals(command, PROPERTY_STICKY)) {
+     struct token token = get_token(&message);
+     needs_refresh = bar_manager_set_sticky(&g_bar_manager,
+diff --git a/src/window.c b/src/window.c
+index 0c0073d..511e912 100644
+--- a/src/window.c
++++ b/src/window.c
+@@ -314,6 +314,13 @@ void window_order(struct window* window, struct window* parent, int mode) {
+   }
+ }
+ 
++void window_set_click_through(struct window* window, bool enabled) {
++  uint64_t set = enabled ? kCGSIgnoreForEventsTagBit : kCGSOpaqueForEventsTagBit;
++  uint64_t clear = enabled ? kCGSOpaqueForEventsTagBit : kCGSIgnoreForEventsTagBit;
++  SLSClearWindowTags(g_connection, window->id, &clear, 64);
++  SLSSetWindowTags(g_connection, window->id, &set, 64);
++}
++
+ void window_assign_mouse_tracking_area(struct window* window, CGRect rect) {
+   SLSRemoveAllTrackingAreas(g_connection, window->id);
+   SLSAddTrackingRect(g_connection, window->id, rect);
+diff --git a/src/window.h b/src/window.h
+index 6d02e5b..3407f7e 100644
+--- a/src/window.h
++++ b/src/window.h
+@@ -2,6 +2,8 @@
+ #include "surface.h"
+ 
+ #define kCGSExposeFadeTagBit         (1ULL <<  1)
++#define kCGSIgnoreForEventsTagBit    (1ULL <<  9)
++#define kCGSOpaqueForEventsTagBit    (1ULL << 10)
+ #define kCGSPreventsActivationTagBit (1ULL <<  16)
+ 
+ #define W_ABOVE  1
+@@ -44,6 +46,7 @@ void window_disable_shadow(struct window* window);
+ void window_set_level(struct window* window, uint32_t level);
+ void window_order(struct window* window, struct window* parent, int mode);
+ void window_assign_mouse_tracking_area(struct window* window, CGRect rect);
++void window_set_click_through(struct window* window, bool enabled);
+ 
+ CGImageRef window_capture(struct window* window, bool* disabled);
+ 

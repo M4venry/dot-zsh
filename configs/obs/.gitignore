@@ -1,0 +1,12 @@
+# The whole obs-studio folder is symlinked here, so only track the settings:
+# scene collections, profiles (output/video/hotkeys), and user.ini (UI prefs).
+# Logs, caches, update state, plugin data (obs-websocket holds a password),
+# and global.ini (install ID, crash-log URLs) stay local.
+*
+!.gitignore
+!user.ini
+!basic/
+!basic/**
+basic/**/*.bak
+# A profile's streaming service settings hold the stream key.
+basic/**/service.json

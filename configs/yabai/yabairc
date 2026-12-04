@@ -1,0 +1,35 @@
+#!/usr/bin/env sh
+
+# Keep numbered desktops stable after application/window focus changes.
+/usr/bin/defaults write com.apple.dock mru-spaces -bool false
+
+sudo -n /opt/homebrew/bin/yabai --load-sa
+
+yabai -m signal --add label="reload_scripting_addition" event=dock_did_restart action="sudo -n /opt/homebrew/bin/yabai --load-sa"
+yabai -m config window_animation_duration 0.0
+
+# SketchyBar is 30 px high. This makes yabai's usable area (including grid
+# commands) start below it on every display.
+yabai -m config external_bar all:30:0
+
+# If an app creates a genuinely full-display window, normalize it below
+# SketchyBar. Ordinary-sized windows are left at their native dimensions.
+yabai -m signal --add label="normalize_maximized_window" event=window_created action="$HOME/.config/yabai/normalize-maximized-window.sh"
+# Focus changes must not spawn delayed window mutations or repeated queries.
+yabai -m signal --remove normalize_maximized_window_on_focus 2>/dev/null || true
+
+# Quit apps that macOS leaves running in the background after their last
+# window closes (e.g. Helium). Apps with a native setting for this are
+# excluded inside the script.
+yabai -m signal --add label="quit_app_on_last_window" event=window_destroyed app='^Helium$' action="$HOME/.config/yabai/quit-app-on-last-window.sh"
+
+# Remove the old fan-out, including signals left behind by a config reload.
+for event in application_launched application_terminated window_created window_destroyed window_focused window_moved space_changed; do
+  yabai -m signal --remove "sketchybar_${event}" 2>/dev/null || true
+done
+
+# Native space components handle the number/highlight. Only window-list
+# changes need a query; moving/resizing/focusing a window does not.
+for event in application_hidden application_visible application_terminated window_created window_destroyed window_minimized window_deminimized; do
+  yabai -m signal --add label="sketchybar_${event}" event="$event" action="/opt/homebrew/bin/sketchybar --trigger workspace_refresh"
+done

@@ -1,0 +1,21 @@
+[plugins]
+php = "https://github.com/verzly/mise-php#latest"
+
+[tools]
+node = "24"
+"npm:typescript-language-server" = "latest"
+php = "8.4"
+pnpm = "11"
+python = "latest"
+uv = "latest"
+"npm:typescript" = "latest"
+"npm:intelephense" = "latest"
+
+[env]
+_.path = ["{{env.HOME}}/.composer/vendor/bin"]
+
+# Source builds (not prebuilt_static) so PIE can add extensions the
+# static "bulk" flavor can't: redis/imagick are not compiled in by default.
+# NOTE: imagick/imagick needs `brew install imagemagick` present at build time.
+[env._.php]
+pie_extensions = "phpredis/phpredis imagick/imagick"

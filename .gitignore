@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# App-generated local-only files that ride along with whole-folder symlinks —
+# not config, not meant to be shared/versioned.
+configs/karabiner/automatic_backups/
+
+# Backups that apps write next to a symlinked config's real path inside this repo.
+*.bak
+
+# Safety net: never let credential-shaped files slip into configs/,
+# even though only hand-picked, non-secret files are meant to live there.
+# The pre-commit hook (.githooks/pre-commit) also scans staged changes with gitleaks.
+**/auth.json
+**/auth.db*
+**/*token*
+**/*secret*
+**/*credential*
+**/hosts.yml
+**/mcp-auth.json
+**/models-store.json
+**/.env
+**/.env.*
+*.pem
+*.key
+*.p8
+*.p12
+**/id_rsa*
+**/id_ed25519*

@@ -1,0 +1,63 @@
+# system
+# macOS users have no group named after them (the primary group is `staff`), so use the real one.
+own() { sudo chown -R "$(id -un)":"$(id -gn)" "${1:-.}"; }
+# `function name {` form: an `update` alias from an older .zsh_aliases can't break the definition on re-source.
+function update {
+  echo "==> Homebrew (formulae and casks; self-updating apps update themselves)..."
+  brew update && brew upgrade && brew cleanup
+  echo "==> mise (itself, then the global tools within their config pins)..."
+  mise self-update --yes && mise --cd ~ upgrade
+  echo "==> uv tools (specify-cli)..."
+  uv tool upgrade --all
+  echo "==> macOS..."
+  softwareupdate --list
+}
+shutdown() {
+  read -p "Are you sure you want to shutdown? [y/N]: " confirm
+  [[ "$confirm" =~ ^[yY]$ ]] && sudo shutdown "$@" || echo "Cancelled."
+}
+wholecleanup() {
+  echo "Disk usage before:"
+  df -h / | tail -1
+
+  echo "==> Emptying Trash..."
+  find ~/.Trash -mindepth 1 -delete 2>/dev/null
+
+  echo "==> Cleaning Homebrew cache..."
+  brew cleanup -s 2>/dev/null
+
+  echo "==> Clearing Helium browser cache..."
+  rm -rf ~/Library/Caches/net.imput.helium/* 2>/dev/null
+
+  echo "==> Deleting leftover .dmg/.pkg installers in Downloads..."
+  find ~/Downloads -maxdepth 1 \( -iname "*.dmg" -o -iname "*.pkg" \) -delete 2>/dev/null
+
+  echo "==> Cleaning npm cache..."
+  npm cache clean --force 2>/dev/null
+
+  echo "==> Pruning pnpm store..."
+  pnpm store prune 2>/dev/null
+
+  echo "==> Removing mise tool versions no tracked project or global config uses..."
+  mise prune --yes 2>/dev/null
+
+  echo "Disk usage after:"
+  df -h / | tail -1
+}
+
+# Git
+function girm { git rm -r --cached "$@"; }
+oopsie() {
+  local current_branch target_branch
+  current_branch="$(git rev-parse --abbrev-ref HEAD)" || return 1
+  target_branch="${1:-$current_branch}"
+  git fetch origin || return 1
+  git rebase "origin/$current_branch" || return 1
+  if [ "$target_branch" != "$current_branch" ]; then
+    git rebase "origin/$target_branch" || return 1
+  fi
+  git push --force-with-lease origin "$current_branch"
+}
+
+# Misc.
+download() { aria2c -x 16 -s 16 -k 1M "$@"; }
