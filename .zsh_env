@@ -11,3 +11,7 @@ command -v sccache >/dev/null 2>&1 && export RUSTC_WRAPPER=sccache
 # Completions (OrbStack's own completions dir is added to fpath by ~/.zprofile)
 autoload -Uz compinit
 compinit
+
+# Local-only secrets (API tokens, anything credential-shaped). Lives outside this
+# repo on purpose: nothing credential-shaped is ever tracked.
+[ -f "$HOME/.zsh_secrets" ] && source "$HOME/.zsh_secrets"

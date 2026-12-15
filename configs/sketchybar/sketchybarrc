@@ -44,22 +44,17 @@ sketchybar --add item app.helium left \
                  icon="$ICON_HELIUM" \
                  click_script="/usr/bin/open -na \"Helium\""
 
-sketchybar --add item app.onlook left \
-           --set app.onlook "${app_button[@]}" \
-                 icon="$ICON_ONLOOK" \
-                 click_script="/usr/bin/open -a \"Onlook\""
-
 sketchybar --add item app.orca left \
            --set app.orca "${app_button[@]}" \
                  icon="$ICON_ORCA" \
                  click_script="/usr/bin/open -a \"Orca\""
 
-sketchybar --add item app.tableplus left \
-           --set app.tableplus "${app_button[@]}" \
-                 icon="$ICON_TABLEPLUS" \
-                 click_script="/usr/bin/open -na \"TablePlus\""
+sketchybar --add item app.onlook left \
+           --set app.onlook "${app_button[@]}" \
+                 icon="$ICON_ONLOOK" \
+                 click_script="/usr/bin/open -a \"Onlook\""
 
-sketchybar --add bracket app_launchers app.helium app.onlook app.orca app.tableplus \
+sketchybar --add bracket app_launchers app.helium app.orca app.onlook \
            --set app_launchers \
                  background.color=$ITEM_BG_COLOR \
                  background.corner_radius=7 \

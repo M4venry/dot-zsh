@@ -231,9 +231,15 @@ Real config files for a few apps live under `configs/`; their actual system path
 | [Hammerspoon](https://www.hammerspoon.org) | in Brewfile | `~/.hammerspoon/init.lua` + `sketchybar-scroll.lua` only |
 | [OBS](https://obsproject.com/) | in Brewfile | `~/Library/Application Support/obs-studio` -> `configs/obs` (only scenes, profiles, and `user.ini` are tracked) |
 | [Agent skills](https://github.com/vercel-labs/skills) | `npx skills` | `~/.agents/.skill-lock.json` -> `configs/agents/skill-lock.json` |
-| [Pi](https://pi.dev) | installer at pi.dev (not in Brewfile) | `~/.pi/agent/settings.json` + `models.json` only |
+| [Claude Code](https://claude.com/claude-code) | `curl -fsSL https://claude.ai/install.sh \| bash` (not in Brewfile) | only the files listed below are linked; `configs/claude/sync.sh` links the shared skills |
 
-Pi is the only agent harness this setup installs and configures; nothing here tracks `~/.claude`, `~/.codex`, or another harness's settings. Pi's own extensions (`~/.pi/agent/extensions`) are installed and updated by the tools that ship them (Orca), so they aren't linked into this repo either.
+Claude Code is the only agent harness this setup installs and configures. Only files that can never hold a credential are shared, and they are listed by name (`.gitignore` ignores everything else in `configs/claude/` and `configs/orca/`):
+
+- `configs/claude/`: `keybindings.json`, `CLAUDE.md`, `RTK.md`, `statusline-command.sh` and `themes/orca.json`, each symlinked back into `~/.claude`; `sync.sh` links the shared skills from `~/.agents/skills`.
+- `configs/orca/keybindings.json` -> `~/.orca/keybindings.json` (Orca re-reads it only after Settings -> Shortcuts -> Reload from disk).
+- `configs/mole/clean-list.txt` -> `~/.config/mole/clean-list.txt`.
+
+Never shared, even as `${NAME}` references: `~/.claude/settings.json` (Orca writes hook tokens into it), `~/.claude.json` (accounts, MCP servers and their tokens), MCP definitions of any kind, and `~/.zsh_secrets`. Also installed, not tracked: [rtk](https://github.com/rtk-ai/rtk) via `rtk init -g --auto-patch`.
 
 Two more aren't symlinks, because macOS's preferences system replaces linked plists:
 
@@ -250,13 +256,13 @@ click-through and native workspace highlighting. See
 
 Because the configs are symlinked, apps write straight into this repo, so a credential can end up in a tracked file without anyone typing it. Three guards:
 
-- **Only pick files, never credential folders.** These stay local and are never linked: `~/.config/gh/hosts.yml`, `~/.config/raycast/config.json`, `~/.composer/auth.json`, `~/.docker/config.json`, `~/.fly/`, `~/.ssh/`, Pi's `~/.pi/agent/auth.json`, `mcp-auth.json`, and `mcp.json` (provider and MCP tokens) plus `~/.pi/sessions`, and OBS's `plugin_config/` (the obs-websocket password) and `service.json` (stream keys).
-- **`.gitignore` safety nets** for credential-shaped names (`auth.json`, `*token*`, `*secret*`, `*credential*`, `hosts.yml`, `.env*`, `*.pem`, `*.key`, `*.p8`, `*.p12`, SSH keys), plus the `*.bak` copies that apps leave next to a linked file.
-- **A [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook** (`.githooks/pre-commit`, gitleaks pinned in the repo's `mise.toml`, rules in `.gitleaks.toml`) that scans every staged change and blocks the commit if the scanner is unavailable. On top of gitleaks' defaults it rejects a literal `apiKey` (Pi's `models.json` accepts one, so use `$NAME` interpolation or `!command`), a `Bearer` token in a header, and `user:password@` inside a URL. Turn it on once per clone with `git config core.hooksPath .githooks`.
+- **Only pick files, never credential folders.** These stay local and are never linked: `~/.config/gh/hosts.yml`, `~/.config/raycast/config.json`, `~/.composer/auth.json`, `~/.docker/config.json`, `~/.fly/`, `~/.ssh/`, Claude Code's `~/.claude.json` (OAuth account, MCP tokens), MCP server definitions, `~/.claude/.credentials.json`, `~/.claude/settings.local.json`, `~/.claude/projects/` and `~/.claude/history.jsonl` (transcripts), `~/.zsh_secrets`, and OBS's `plugin_config/` (the obs-websocket password) and `service.json` (stream keys).
+- **`.gitignore` safety nets** for credential-shaped names (`auth.json`, `*token*`, `*secret*`, `*credential*`, `hosts.yml`, `.env*`, `.claude.json`, `.mcp.json`, `settings.local.json`, `.zsh_secrets`, `*.pem`, `*.key`, `*.p8`, `*.p12`, SSH keys), plus the `*.bak` copies that apps leave next to a linked file.
+- **A [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook** (`.githooks/pre-commit`, gitleaks pinned in the repo's `mise.toml`, rules in `.gitleaks.toml`) that scans every staged change and blocks the commit if the scanner is unavailable. On top of gitleaks' defaults it rejects a literal `apiKey`, a `Bearer` token in a header, a literal secret in an MCP `env`/`headers` block, and `user:password@` inside a URL. Use `${NAME}` references and keep the value in `~/.zsh_secrets`. Turn it on once per clone with `git config core.hooksPath .githooks`.
 
 ## macOS App Stack
 
-The rest of my opinionated macOS setup. Everything is in the Brewfile except Orca, Hush, Pi, Caesium, ClipRelay, and Scrawl, which have no Homebrew cask (the Brewfile lists where to get them). Apps I uninstalled only to free disk space are parked in [ARCHIVE.md](ARCHIVE.md).
+The rest of my opinionated macOS setup. Everything is in the Brewfile except Orca, Hush, Claude Code, Caesium, ClipRelay, and Scrawl, which have no Homebrew cask (the Brewfile lists where to get them). Apps I uninstalled only to free disk space are parked in [ARCHIVE.md](ARCHIVE.md).
 
 ### Essentials
 
@@ -275,7 +281,7 @@ The rest of my opinionated macOS setup. Everything is in the Brewfile except Orc
 - [Sloth](https://sveinbjorn.org/sloth)
 - [Helium](https://helium.computer/)
 - [FFmpeg](https://ffmpeg.org)
-- [Pi](https://pi.dev)
+- [Claude Code](https://claude.com/claude-code)
 - [Orca](https://github.com/stablyai/orca)
 - [Onlook](https://onlook.com/)
 

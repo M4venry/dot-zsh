@@ -33,6 +33,6 @@
     "findSkillsPrompt": true
   },
   "lastSelectedAgents": [
-    "pi"
+    "claude-code"
   ]
 }

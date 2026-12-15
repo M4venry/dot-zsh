@@ -129,7 +129,7 @@ cask "onlook"         # visual editor for React apps
 # No Homebrew casks (the `orca` and `hush` casks are different apps). Install from upstream:
 #   Orca      https://github.com/stablyai/orca/releases
 #   Hush      https://github.com/jspw/Hush/releases
-#   Pi        https://pi.dev (agent harness; installer owns ~/.pi)
+#   Claude Code  https://claude.com/claude-code (agent harness; `curl -fsSL https://claude.ai/install.sh | bash`)
 #   Caesium   https://saerasoft.com/caesium (image compressor)
 #   ClipRelay https://cliprelay.org (Android <-> Mac clipboard over Bluetooth)
 #   Scrawl    https://scrawl.kitlangton.com (screen recordings for AI agents)

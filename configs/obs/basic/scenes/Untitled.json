@@ -1,7 +1,7 @@
 {
     "name": "Untitled",
     "AuxAudioDevice1": {
-        "prev_ver": 553648129,
+        "prev_ver": 553648131,
         "name": "Mic/Aux",
         "uuid": "f1cc4215-e106-4185-8231-465d2785aed4",
         "id": "coreaudio_input_capture",
@@ -35,7 +35,7 @@
         "private_settings": {},
         "filters": [
             {
-                "prev_ver": 553648129,
+                "prev_ver": 553648131,
                 "name": "Noise Suppression",
                 "uuid": "09d3e68c-7998-45ae-92d1-27c12781192f",
                 "id": "noise_suppress_filter",
@@ -62,7 +62,7 @@
                 "private_settings": {}
             },
             {
-                "prev_ver": 553648129,
+                "prev_ver": 553648131,
                 "name": "Gain",
                 "uuid": "7b7397d3-d447-4835-ac18-cc8e885eb32d",
                 "id": "gain_filter",
@@ -89,7 +89,7 @@
                 "private_settings": {}
             },
             {
-                "prev_ver": 553648129,
+                "prev_ver": 553648131,
                 "name": "Expander",
                 "uuid": "42297520-384d-44cd-9136-7216dbe830e4",
                 "id": "expander_filter",
@@ -120,7 +120,7 @@
                 "private_settings": {}
             },
             {
-                "prev_ver": 553648129,
+                "prev_ver": 553648131,
                 "name": "Compressor",
                 "uuid": "979d96a7-0c2b-415e-85dc-c9f2cf986438",
                 "id": "compressor_filter",
@@ -151,7 +151,7 @@
                 "private_settings": {}
             },
             {
-                "prev_ver": 553648129,
+                "prev_ver": 553648131,
                 "name": "Limiter",
                 "uuid": "eb38c268-6f50-487a-b150-be274b7176ee",
                 "id": "limiter_filter",
@@ -182,7 +182,7 @@
     },
     "sources": [
         {
-            "prev_ver": 553648129,
+            "prev_ver": 553648131,
             "name": "macOS Screen Capture",
             "uuid": "ead90439-faee-478f-8eeb-dc8d96fbaeb8",
             "id": "screen_capture",
@@ -216,7 +216,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648129,
+            "prev_ver": 553648131,
             "name": "Scene",
             "uuid": "d755c3c4-ab34-4455-bf73-0041a7bc2258",
             "id": "scene",

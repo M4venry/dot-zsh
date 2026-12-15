@@ -18,6 +18,11 @@ configs/karabiner/automatic_backups/
 **/*credential*
 **/hosts.yml
 **/mcp-auth.json
+**/.claude.json
+**/.claude.json.*
+**/.mcp.json
+**/settings.local.json
+**/.zsh_secrets
 **/models-store.json
 **/.env
 **/.env.*
@@ -27,3 +32,16 @@ configs/karabiner/automatic_backups/
 *.p12
 **/id_rsa*
 **/id_ed25519*
+
+# Allowlist for folders that sit next to credentials. Anything that might hold a secret,
+# now or later (MCP servers, settings.json, .claude.json, tokens), is never shared:
+# new files in these folders stay untracked until they are named here on purpose.
+configs/claude/*
+!configs/claude/sync.sh
+!configs/claude/keybindings.json
+!configs/claude/CLAUDE.md
+!configs/claude/RTK.md
+!configs/claude/statusline-command.sh
+!configs/claude/themes/
+configs/orca/*
+!configs/orca/keybindings.json

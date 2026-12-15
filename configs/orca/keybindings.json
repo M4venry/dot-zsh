@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "keybindings": {
+    "tab.newTerminal": ["Mod+T", "Ctrl+T"],
+    "tab.newAgent.claude": ["Ctrl+Shift+T"],
+    "sidebar.ports.toggle": []
+  },
+  "platforms": {
+    "darwin": {},
+    "linux": {},
+    "win32": {}
+  }
+}

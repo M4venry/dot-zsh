@@ -1,7 +1,7 @@
 # Extra rules on top of gitleaks' defaults, for the shapes this repo's linked
-# configs can pick up later: Pi's models.json accepts a literal `apiKey`, MCP
-# clients send `Authorization: Bearer`, and a git remote or OBS browser source
-# can carry credentials inside a URL.
+# configs can pick up later: tools that accept a literal `apiKey`, MCP clients
+# that send `Authorization: Bearer` or take secrets in an `env` block, and a git
+# remote or OBS browser source that can carry credentials inside a URL.
 [extend]
 useDefault = true
 
@@ -16,6 +16,12 @@ id = "bearer-token"
 description = "Bearer token, as sent in an MCP server or HTTP header"
 regex = '''(?i)authorization["']?\s*[:=]\s*["']?bearer\s+[A-Za-z0-9._~+/=-]{16,}'''
 keywords = ["authorization", "bearer"]
+
+[[rules]]
+id = "mcp-env-secret"
+description = "Literal secret in an MCP env/headers block; use a ${NAME} reference"
+regex = '''(?i)["'][A-Za-z0-9_-]*(token|secret|password|passwd|api[_-]?key)[A-Za-z0-9_-]*["']\s*:\s*["'][^$\s"'][^"'\s]{7,}["']'''
+keywords = ["token", "secret", "password", "passwd", "key"]
 
 [[rules]]
 id = "url-credentials"

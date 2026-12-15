@@ -16,4 +16,3 @@ export ICON_CALENDAR=􀉉
 export ICON_HELIUM=
 export ICON_ONLOOK=
 export ICON_ORCA=
-export ICON_TABLEPLUS=
