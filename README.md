@@ -17,6 +17,8 @@ The repo is split into:
 6. Install manifests: the [`Brewfile`](Brewfile) for Homebrew, and [`configs/mise/config.toml`](configs/mise/config.toml) for mise's global runtimes (see [What Goes Where](#what-goes-where))
 
 
+![My desktop: SketchyBar, yabai spaces and wallpaper](docs/desktop.jpg)
+
 ## Setup
 
 1. Install the Xcode Command Line Tools and [Homebrew](https://brew.sh) (its installer adds `brew shellenv` to `~/.zprofile`):
@@ -272,8 +274,7 @@ The rest of my opinionated macOS setup. Everything is in the Brewfile except Orc
 - [Hammerspoon](https://www.hammerspoon.org)
 - [Raycast](https://raycast.com/)
 - [AltTab](https://alt-tab.app/)
-- [Pearcleaner](https://pearcleaner.com/)
-- [DaisyDisk](https://daisydiskapp.com/)
+- [DiskTree](https://github.com/tobi/disktree)
 - [Hush](https://github.com/jspw/Hush)
 - [Caffeine](https://intelliscapesolutions.com/apps/caffeine)
 - [Macshot](https://github.com/sw33tLie/macshot)
@@ -315,7 +316,6 @@ The rest of my opinionated macOS setup. Everything is in the Brewfile except Orc
 - QR Code Scanner
 - Brew
 - Mole
-- Tailwind CSS
 - Kill Process
 - App Cleaner
 
@@ -323,7 +323,6 @@ The rest of my opinionated macOS setup. Everything is in the Brewfile except Orc
 
 - [mise](https://github.com/jdx/mise)
 - [OrbStack](https://orbstack.dev/)
-- [Meld](https://gitlab.com/dehesselle/meld_macos)
 - [TablePlus](https://tableplus.com/)
 - [Safari](https://developer.apple.com/safari/)
 - [Firefox](https://www.mozilla.org/firefox/)

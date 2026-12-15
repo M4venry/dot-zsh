@@ -106,8 +106,6 @@ cask "alt-tab"        # * window switcher; configs/alt-tab
 cask "raycast"        # launcher
 cask "caffeine"       # keep-awake toggle
 cask "macshot"        # screenshots
-cask "pearcleaner"    # app uninstaller
-cask "daisydisk"      # disk usage
 cask "sloth"          # open files/ports per process
 cask "helium-browser" # main browser
 cask "firefox"
@@ -123,7 +121,6 @@ cask "handbrake-app"
 cask "vlc"
 cask "pdfsam-basic"   # split/merge/rotate PDFs
 cask "photocraft"     # image editor
-cask "meld"           # diff/merge GUI
 cask "tableplus"      # database GUI
 cask "onlook"         # visual editor for React apps
 # No Homebrew casks (the `orca` and `hush` casks are different apps). Install from upstream:
