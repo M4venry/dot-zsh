@@ -15,4 +15,5 @@ export ICON_CALENDAR=􀉉
 # App launcher buttons
 export ICON_HELIUM=
 export ICON_ONLOOK=
+export ICON_PALMIER=
 export ICON_ORCA=

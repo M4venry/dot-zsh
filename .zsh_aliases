@@ -8,3 +8,6 @@ alias chest='git stash push -u'
 alias grit='git merge -X theirs origin/dev'
 alias maiv='git fetch origin && git reset --hard origin/main && git push --force-with-lease'
 alias nometa='git config core.fileMode false'
+
+# Claude Code
+alias claude='claude --dangerously-skip-permissions'

@@ -54,7 +54,14 @@ sketchybar --add item app.onlook left \
                  icon="$ICON_ONLOOK" \
                  click_script="/usr/bin/open -a \"Onlook\""
 
-sketchybar --add bracket app_launchers app.helium app.orca app.onlook \
+# The film glyph is shorter than its neighbours, so a larger size matches their height.
+sketchybar --add item app.palmier left \
+           --set app.palmier "${app_button[@]}" \
+                 icon="$ICON_PALMIER" \
+                 icon.font="Hack Nerd Font:Bold:17" \
+                 click_script="/usr/bin/open -a \"PalmierPro\""
+
+sketchybar --add bracket app_launchers app.helium app.orca app.onlook app.palmier \
            --set app_launchers \
                  background.color=$ITEM_BG_COLOR \
                  background.corner_radius=7 \

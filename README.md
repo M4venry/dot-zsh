@@ -115,6 +115,8 @@ The rule: **Homebrew** for what the whole Mac shares, **mise** for language runt
 - [`nasm`](https://www.nasm.us): assembler some Rust crates' build scripts need.
 - Windows cross-builds (NSIS installers from macOS): [`llvm`](https://llvm.org) (`clang-cl`, `llvm-rc`, `llvm-ar`), [`lld`](https://lld.llvm.org) (`lld-link`), and [`makensis`](https://nsis.sourceforge.io), driven by [`cargo-xwin`](https://github.com/rust-cross/cargo-xwin), a cargo tool rather than a formula (`cargo install --locked --version 0.23.1 cargo-xwin`, the version the workspace's build docs pin). Homebrew keeps `llvm` off `PATH` so Apple's clang stays the default; build scripts prepend `brew --prefix llvm` themselves.
 - [`llama.cpp`](https://github.com/ggml-org/llama.cpp): local model provider (`llama-server`, `llama-cli`).
+- [`omlx`](https://github.com/jundot/omlx): LLM inference server for Apple Silicon.
+- [`rtk`](https://github.com/rtk-ai/rtk): condenses command output for coding agents.
 - [`ocrmypdf`](https://ocrmypdf.readthedocs.io) + [`tesseract`](https://github.com/tesseract-ocr/tesseract): OCR tooling for PDF fixtures and comparisons.
 - [`flyctl`](https://fly.io/docs/flyctl/): Fly.io deploys.
 - [`ffmpeg`](https://ffmpeg.org): powers the `vid-*` scripts.
@@ -231,7 +233,7 @@ Real config files for a few apps live under `configs/`; their actual system path
 | [SketchyBar](https://github.com/FelixKratz/SketchyBar) | in Brewfile | `~/.config/sketchybar` -> `configs/sketchybar` |
 | [mise](https://github.com/jdx/mise) | `curl https://mise.jdx.dev/install.sh \| sh` (not in Brewfile) | `~/.config/mise` -> `configs/mise` |
 | [Git](https://git-scm.com) | ships with Xcode Command Line Tools | `~/.gitconfig` -> `configs/git/gitconfig` |
-| [Hammerspoon](https://www.hammerspoon.org) | in Brewfile | `~/.hammerspoon/init.lua`, `sketchybar-scroll.lua` and `terminal-image-paste.lua` only |
+| [Hammerspoon](https://www.hammerspoon.org) | in Brewfile | `~/.hammerspoon/init.lua`, `sketchybar-scroll.lua`, `terminal-image-paste.lua` and `palmier-scroll-zoom.lua` only |
 | [OBS](https://obsproject.com/) | in Brewfile | `~/Library/Application Support/obs-studio` -> `configs/obs` (only scenes, profiles, and `user.ini` are tracked) |
 | [Agent skills](https://github.com/vercel-labs/skills) | `npx skills` | `~/.agents/.skill-lock.json` -> `configs/agents/skill-lock.json` |
 | [Claude Code](https://claude.com/claude-code) | `curl -fsSL https://claude.ai/install.sh \| bash` (not in Brewfile) | only the files listed below are linked; `configs/claude/sync.sh` links the shared skills |
@@ -252,6 +254,8 @@ Two more aren't symlinks, because macOS's preferences system replaces linked pli
 To adopt a new machine: install the app, back up its existing file/dir, then symlink the matching `configs/<app>/` path into place. Do not move an existing config over the copy tracked in this repo.
 
 `terminal-image-paste.lua` lets <kbd>Cmd</kbd>+<kbd>V</kbd> (and so <kbd>Fn</kbd>+<kbd>V</kbd>) paste a clipboard image into CLIs such as Claude Code: in Terminal, iTerm2 and kitty it sends <kbd>Ctrl</kbd>+<kbd>V</kbd> when the clipboard holds an image and no text.
+
+`palmier-scroll-zoom.lua` makes <kbd>Cmd</kbd>+scroll zoom the Palmier Pro timeline.
 
 The window-manager setup uses a locally patched SketchyBar for selective
 click-through and native workspace highlighting. See
@@ -288,6 +292,9 @@ The rest of my opinionated macOS setup. Everything is in the Brewfile except Orc
 - [Claude Code](https://claude.com/claude-code)
 - [Orca](https://github.com/stablyai/orca)
 - [Onlook](https://onlook.com/)
+- [Palmier Pro](https://www.palmier.io/): video editor built for AI
+
+<kbd>Option</kbd>+<kbd>1</kbd> to <kbd>4</kbd> open Helium, Orca, Onlook and Palmier Pro, matching the four SketchyBar launcher buttons.
 
 ### Productivity
 

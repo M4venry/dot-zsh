@@ -110,6 +110,12 @@ brew "librsvg"     # SVG
 brew "sevenzip"    # RAR and 7z archives
 cask "libreoffice" # Word, Excel, PowerPoint
 
+# Local AI and agent tooling from third-party taps.
+tap "jundot/omlx", "https://github.com/jundot/omlx"
+brew "jundot/omlx/omlx" # LLM inference server for Apple Silicon
+tap "rtk-ai/tap"
+brew "rtk-ai/tap/rtk-oss" # command output filter for coding agents (then: rtk init -g --auto-patch)
+
 # Apps (see README #macos-app-stack). Settings for the starred ones live under configs/.
 cask "alt-tab"        # * window switcher; configs/alt-tab
 cask "raycast"        # launcher
@@ -132,6 +138,7 @@ cask "pdfsam-basic"   # split/merge/rotate PDFs
 cask "photocraft"     # image editor
 cask "tableplus"      # database GUI
 cask "onlook"         # visual editor for React apps
+cask "palmier-pro"    # video editor built for AI; Option+4 and the fourth SketchyBar button
 # No Homebrew casks (the `orca` and `hush` casks are different apps). Install from upstream:
 #   Orca      https://github.com/stablyai/orca/releases
 #   Hush      https://github.com/jspw/Hush/releases

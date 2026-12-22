@@ -35,7 +35,7 @@ while :; do
       if type != "array" then error("expected a window array") else . end
       | map(
           select(.role == null or .role == "" or .role == "AXWindow")
-          | select(.subrole == null or .subrole == "" or .subrole == "AXStandardWindow")
+          | select(.subrole == null or .subrole == "" or .subrole == "AXStandardWindow" or (.subrole == "AXDialog" and ((.title // "") | length) > 0))
           | select(."is-visible" == true and ."is-minimized" != true and ."is-hidden" != true)
           | select(."is-sticky" != true)
           | .app | select(type == "string" and length > 0)
