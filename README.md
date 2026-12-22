@@ -119,6 +119,7 @@ The rule: **Homebrew** for what the whole Mac shares, **mise** for language runt
 - [`flyctl`](https://fly.io/docs/flyctl/): Fly.io deploys.
 - [`ffmpeg`](https://ffmpeg.org): powers the `vid-*` scripts.
 - `aria2`: powers `download`.
+- [Satsuma](https://github.com/justindurazzo/satsuma)'s converters: `ffmpeg`, `imagemagick`, `pandoc`, `poppler`, `ghostscript`, `librsvg`, `sevenzip`, and LibreOffice (only for Office files).
 - Everyday CLI tooling for the shell and coding agents: `ripgrep`, `fd`, `jq`, `yq`, `fzf`, `bat`, `git-delta`, `lazygit`, `gh`, `shellcheck`, `shfmt`, `tmux`, `direnv`, `watch`, `flock`, `git-lfs`.
 - `python3` + `openpyxl`: for `unicode-csv` (auto-installs `openpyxl`).
 - [`OrbStack`](https://orbstack.dev/): Docker engine and Compose runtime for the Harnesser and sightmark Docker setups.
@@ -230,7 +231,7 @@ Real config files for a few apps live under `configs/`; their actual system path
 | [SketchyBar](https://github.com/FelixKratz/SketchyBar) | in Brewfile | `~/.config/sketchybar` -> `configs/sketchybar` |
 | [mise](https://github.com/jdx/mise) | `curl https://mise.jdx.dev/install.sh \| sh` (not in Brewfile) | `~/.config/mise` -> `configs/mise` |
 | [Git](https://git-scm.com) | ships with Xcode Command Line Tools | `~/.gitconfig` -> `configs/git/gitconfig` |
-| [Hammerspoon](https://www.hammerspoon.org) | in Brewfile | `~/.hammerspoon/init.lua` + `sketchybar-scroll.lua` only |
+| [Hammerspoon](https://www.hammerspoon.org) | in Brewfile | `~/.hammerspoon/init.lua`, `sketchybar-scroll.lua` and `terminal-image-paste.lua` only |
 | [OBS](https://obsproject.com/) | in Brewfile | `~/Library/Application Support/obs-studio` -> `configs/obs` (only scenes, profiles, and `user.ini` are tracked) |
 | [Agent skills](https://github.com/vercel-labs/skills) | `npx skills` | `~/.agents/.skill-lock.json` -> `configs/agents/skill-lock.json` |
 | [Claude Code](https://claude.com/claude-code) | `curl -fsSL https://claude.ai/install.sh \| bash` (not in Brewfile) | only the files listed below are linked; `configs/claude/sync.sh` links the shared skills |
@@ -250,6 +251,8 @@ Two more aren't symlinks, because macOS's preferences system replaces linked pli
 
 To adopt a new machine: install the app, back up its existing file/dir, then symlink the matching `configs/<app>/` path into place. Do not move an existing config over the copy tracked in this repo.
 
+`terminal-image-paste.lua` lets <kbd>Cmd</kbd>+<kbd>V</kbd> (and so <kbd>Fn</kbd>+<kbd>V</kbd>) paste a clipboard image into CLIs such as Claude Code: in Terminal, iTerm2 and kitty it sends <kbd>Ctrl</kbd>+<kbd>V</kbd> when the clipboard holds an image and no text.
+
 The window-manager setup uses a locally patched SketchyBar for selective
 click-through and native workspace highlighting. See
 [window-management setup, verification, and rollback](configs/WINDOW-MANAGEMENT.md).
@@ -264,7 +267,7 @@ Because the configs are symlinked, apps write straight into this repo, so a cred
 
 ## macOS App Stack
 
-The rest of my opinionated macOS setup. Everything is in the Brewfile except Orca, Hush, Claude Code, Caesium, ClipRelay, and Scrawl, which have no Homebrew cask (the Brewfile lists where to get them). Apps I uninstalled only to free disk space are parked in [ARCHIVE.md](ARCHIVE.md).
+The rest of my opinionated macOS setup. Everything is in the Brewfile except Orca, Hush, Claude Code, Caesium, ClipRelay, Scrawl, and Satsuma, which have no Homebrew cask (the Brewfile lists where to get them). Apps I uninstalled only to free disk space are parked in [ARCHIVE.md](ARCHIVE.md).
 
 ### Essentials
 
@@ -297,6 +300,7 @@ The rest of my opinionated macOS setup. Everything is in the Brewfile except Orc
 - [MacPacker](https://macpacker.app/)
 - [VLC](https://www.videolan.org/vlc/)
 - [PDFsam Basic](https://pdfsam.org/)
+- [Satsuma](https://github.com/justindurazzo/satsuma): right-click file converter, by Justin Durazzo, a macOS port of [Mandarina](https://github.com/JorgeFTS/Mandarina) by JorgeFTS
 - [PhotoCraft](https://getartcraft.com/apps/photocraft)
 - [Caesium Image Compressor](https://saerasoft.com/caesium)
 - [LocalSend](https://localsend.org/)

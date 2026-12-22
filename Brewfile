@@ -101,6 +101,15 @@ brew "libedit"
 # Raycast extensions that need a CLI behind them (see README #raycast-extensions).
 brew "mole" # Raycast "Mole" extension
 
+# Satsuma's converters (https://github.com/justindurazzo/satsuma, Finder right-click file converter).
+# It also uses ffmpeg and imagemagick, listed above. LibreOffice is only for Office files.
+brew "pandoc"      # documents
+brew "poppler"     # PDF
+brew "ghostscript" # PDF
+brew "librsvg"     # SVG
+brew "sevenzip"    # RAR and 7z archives
+cask "libreoffice" # Word, Excel, PowerPoint
+
 # Apps (see README #macos-app-stack). Settings for the starred ones live under configs/.
 cask "alt-tab"        # * window switcher; configs/alt-tab
 cask "raycast"        # launcher
@@ -130,3 +139,4 @@ cask "onlook"         # visual editor for React apps
 #   Caesium   https://saerasoft.com/caesium (image compressor)
 #   ClipRelay https://cliprelay.org (Android <-> Mac clipboard over Bluetooth)
 #   Scrawl    https://scrawl.kitlangton.com (screen recordings for AI agents)
+#   Satsuma   https://github.com/justindurazzo/satsuma/releases (open the DMG, run `bash "Install Satsuma.command"`)
