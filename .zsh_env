@@ -8,6 +8,10 @@ case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$P
 # Rust compile cache — only when sccache is installed (Brewfile), so a missing binary never breaks cargo.
 command -v sccache >/dev/null 2>&1 && export RUSTC_WRAPPER=sccache
 
+# Homebrew installs self-updating apps (Onlook, Helium, IINA...) but leaves their updates to the apps,
+# so `brew upgrade` never replaces one while it is running.
+export HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1
+
 # Completions (OrbStack's own completions dir is added to fpath by ~/.zprofile)
 autoload -Uz compinit
 compinit

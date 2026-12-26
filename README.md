@@ -139,6 +139,7 @@ Sourced first — activates tool managers, sets env vars the other layers may ne
 - `mise activate zsh`, which also puts `~/.composer/vendor/bin` on `PATH` for global Composer tools (`_.path` in `configs/mise/config.toml`).
 - `~/.local/bin` prepended to `PATH`, where standalone installers put tools such as `mise`.
 - `RUSTC_WRAPPER=sccache`, only when `sccache` is installed.
+- `HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1`, so `brew upgrade` leaves self-updating apps to update themselves.
 - `compinit` (loads completions, including OrbStack's, added to `fpath` by `~/.zprofile`).
 
 
