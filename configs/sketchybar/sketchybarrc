@@ -135,7 +135,7 @@ sketchybar --add item prayer center \
                  script="$PLUGIN_DIR/prayer.sh" \
                  update_freq=30
 
-sketchybar --add item workspace_apps left --set workspace_apps icon.drawing=off label="Loading…" label.font="SF Pro:Semibold:13" label.max_chars=120 label.padding_left=0 label.padding_right=8 updates=on script="$PLUGIN_DIR/workspace_apps.sh" --subscribe workspace_apps workspace_refresh space_change space_windows_change display_change system_woke
+sketchybar --add item workspace_apps left --set workspace_apps icon.drawing=off label="Loading…" label.font="SF Pro:Semibold:13" label.max_chars=120 label.padding_left=0 label.padding_right=8 updates=on update_freq=2 script="$PLUGIN_DIR/workspace_apps.sh" --subscribe workspace_apps workspace_refresh space_change space_windows_change display_change system_woke
 
 common=(
   icon.font="SF Pro:Semibold:16"
