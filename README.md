@@ -233,8 +233,9 @@ Real config files for a few apps live under `configs/`; their actual system path
 | [skhd](https://github.com/asmvik/skhd) | in Brewfile | `~/.skhdrc` -> `configs/skhd/skhdrc` |
 | [SketchyBar](https://github.com/FelixKratz/SketchyBar) | in Brewfile | `~/.config/sketchybar` -> `configs/sketchybar` |
 | [mise](https://github.com/jdx/mise) | `curl https://mise.jdx.dev/install.sh \| sh` (not in Brewfile) | `~/.config/mise` -> `configs/mise` |
-| [Git](https://git-scm.com) | ships with Xcode Command Line Tools | `~/.gitconfig` -> `configs/git/gitconfig` |
-| [Hammerspoon](https://www.hammerspoon.org) | in Brewfile | `~/.hammerspoon/init.lua`, `sketchybar-scroll.lua`, `terminal-image-paste.lua` and `palmier-scroll-zoom.lua` only |
+| [Git](https://git-scm.com) | ships with Xcode Command Line Tools | `~/.gitconfig` -> `configs/git/gitconfig`, `~/.config/git/ignore` -> `configs/git/ignore` |
+| [Hammerspoon](https://www.hammerspoon.org) | in Brewfile | `~/.hammerspoon/init.lua`, `sketchybar-scroll.lua`, `terminal-image-paste.lua`, `palmier-scroll-zoom.lua` and `palmier-unlink.lua` only |
+| [Macshot](https://github.com/sw33tLie/macshot) | in Brewfile | `~/Library/LaunchAgents/local.macshot.plist` -> `configs/macshot/local.macshot.plist` (reopens it if it closes) |
 | [OBS](https://obsproject.com/) | in Brewfile | `~/Library/Application Support/obs-studio` -> `configs/obs` (only scenes, profiles, and `user.ini` are tracked) |
 | [Agent skills](https://github.com/vercel-labs/skills) | `npx skills` | `~/.agents/.skill-lock.json` -> `configs/agents/skill-lock.json` |
 | [Claude Code](https://claude.com/claude-code) | `curl -fsSL https://claude.ai/install.sh \| bash` (not in Brewfile) | only the files listed below are linked; `configs/claude/sync.sh` links the shared skills |
@@ -246,9 +247,11 @@ Claude Code is the only agent harness this setup installs and configures. Only f
 
 Never shared, even as `${NAME}` references: `~/.claude/settings.json` (Orca writes hook tokens into it), `~/.claude.json` (accounts, MCP servers and their tokens), MCP definitions of any kind, and `~/.zsh_secrets`. Also installed, not tracked: [rtk](https://github.com/rtk-ai/rtk) via `rtk init -g --auto-patch`.
 
-Two more aren't symlinks, because macOS's preferences system replaces linked plists:
+These aren't symlinks, because macOS's preferences system replaces linked plists:
 
 - **AltTab**: `configs/alt-tab/sync.sh export` saves its settings to `configs/alt-tab/settings.plist`; `sync.sh import` applies them (quits and relaunches AltTab).
+- **Macshot**: `configs/macshot/settings.sh` applies its shortcuts and capture preferences (quits and reopens it).
+- **Hush**: `configs/hush/settings.sh` sets the apps it must never quit (quits and reopens it).
 - **macOS system settings**: `configs/macos/defaults.sh` applies the Dock, Spaces, Stage Manager, menu bar, trackpad, and Finder settings the window-manager setup expects. It also lists the manual steps (SIP, permissions).
 
 To adopt a new machine: install the app, back up its existing file/dir, then symlink the matching `configs/<app>/` path into place. Do not move an existing config over the copy tracked in this repo.
@@ -256,6 +259,8 @@ To adopt a new machine: install the app, back up its existing file/dir, then sym
 `terminal-image-paste.lua` lets <kbd>Cmd</kbd>+<kbd>V</kbd> (and so <kbd>Fn</kbd>+<kbd>V</kbd>) paste a clipboard image into CLIs such as Claude Code: in Terminal, iTerm2 and kitty it sends <kbd>Ctrl</kbd>+<kbd>V</kbd> when the clipboard holds an image and no text.
 
 `palmier-scroll-zoom.lua` makes <kbd>Cmd</kbd>+scroll zoom the Palmier Pro timeline.
+
+`palmier-unlink.lua` makes the <kbd>`</kbd> key always unlink the selected clips in Palmier Pro (Karabiner turns that key into <kbd>F17</kbd> there). <kbd>§</kbd> maximizes the panel instead.
 
 The window-manager setup uses a locally patched SketchyBar for selective
 click-through and native workspace highlighting. See

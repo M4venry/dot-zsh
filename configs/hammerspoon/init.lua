@@ -9,3 +9,6 @@ palmierScrollZoom = dofile(hs.configdir .. "/palmier-scroll-zoom.lua")
 
 if terminalImagePaste then terminalImagePaste.stop() end
 terminalImagePaste = dofile(hs.configdir .. "/terminal-image-paste.lua")
+
+if palmierUnlink then palmierUnlink.stop() end
+palmierUnlink = dofile(hs.configdir .. "/palmier-unlink.lua")

@@ -30,6 +30,32 @@ if [[ "$action" == toggle-down && -s "$last_minimized" ]]; then
 fi
 
 window=$("$YABAI" -m query --windows --window 2>/dev/null) || exit 0
+
+# yabai sometimes loses track of a window (seen with Telegram) and reports it
+# as 0x0, so layouts do nothing. Restart it, wait for the real size, then go on.
+# At most one restart per 30 seconds, in case a window really is empty.
+lost='.id > 0 and (.frame.w <= 0 or .frame.h <= 0)'
+if "$JQ" -e "$lost" <<< "$window" >/dev/null; then
+  lost_id=$("$JQ" -r .id <<< "$window")
+  last_restart="$state_dir/last-restart"
+  now=$(date +%s)
+  previous=$(cat "$last_restart" 2>/dev/null)
+  [[ "$previous" =~ ^[0-9]+$ ]] || previous=0
+  (( now - previous >= 30 )) || exit 0
+  printf '%s\n' "$now" > "$last_restart"
+  "$YABAI" --restart-service >/dev/null 2>&1 || exit 1
+  for (( attempt = 0; attempt < 25; attempt++ )); do
+    sleep 0.2
+    window=$("$YABAI" -m query --windows --window 2>/dev/null) || window=
+    [[ -n "$window" ]] || continue
+    # Focus moved while waiting: leave the other window alone.
+    [[ $("$JQ" -r .id <<< "$window") == "$lost_id" ]] || exit 0
+    "$JQ" -e "$lost" <<< "$window" >/dev/null || break
+    window=
+  done
+  [[ -n "$window" ]] || exit 1
+fi
+
 properties=$("$JQ" -er '
   select(.id > 0 and ."is-native-fullscreen" != true)
   | [.id, .pid, .display, ."is-floating"] | @tsv
