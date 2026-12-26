@@ -98,9 +98,6 @@ brew "libpng"
 brew "webp"
 brew "libedit"
 
-# Raycast extensions that need a CLI behind them (see README #raycast-extensions).
-brew "mole" # Raycast "Mole" extension
-
 # Satsuma's converters (https://github.com/justindurazzo/satsuma, Finder right-click file converter).
 # It also uses ffmpeg and imagemagick, listed above. LibreOffice is only for Office files.
 brew "pandoc"      # documents
@@ -127,14 +124,13 @@ cask "firefox"
 cask "tailscale-app"  # standalone (non-App Store) Tailscale
 cask "telegram-desktop"
 cask "proton-drive"
-cask "localsend"
+cask "protonvpn"
 cask "rustdesk"
 cask "obs"            # * screen recording; configs/obs
 cask "audacity"       # audio editing
 cask "macpacker"      # archive manager
 cask "handbrake-app"
-cask "vlc"
-cask "pdfsam-basic"   # split/merge/rotate PDFs
+cask "iina"           # video and audio player
 cask "photocraft"     # image editor
 cask "tableplus"      # database GUI
 cask "onlook"         # visual editor for React apps
@@ -144,6 +140,6 @@ cask "palmier-pro"    # video editor built for AI; Option+4 and the fourth Sketc
 #   Hush      https://github.com/jspw/Hush/releases
 #   Claude Code  https://claude.com/claude-code (agent harness; `curl -fsSL https://claude.ai/install.sh | bash`)
 #   Caesium   https://saerasoft.com/caesium (image compressor)
-#   ClipRelay https://cliprelay.org (Android <-> Mac clipboard over Bluetooth)
+#   DiskTree  https://github.com/tobi/disktree (disk usage viewer)
 #   Scrawl    https://scrawl.kitlangton.com (screen recordings for AI agents)
 #   Satsuma   https://github.com/justindurazzo/satsuma/releases (open the DMG, run `bash "Install Satsuma.command"`)

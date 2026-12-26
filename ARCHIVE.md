@@ -16,6 +16,9 @@ Apps and toolchains I uninstalled to free disk space, not because I stopped want
 - [Inkscape](https://inkscape.org/) — `brew install --cask inkscape`
 - [ImageOptim](https://imageoptim.com/mac) — `brew install --cask imageoptim`
 - [Pika](https://superhighfi.com/pika) — `brew install --cask pika`
+- [PDFsam Basic](https://pdfsam.org/) — `brew install --cask pdfsam-basic`
+- [LocalSend](https://localsend.org/) — `brew install --cask localsend`
+- [ClipRelay](https://cliprelay.org)
 
 ### Development
 
@@ -25,6 +28,7 @@ Apps and toolchains I uninstalled to free disk space, not because I stopped want
 ### Raycast Extensions
 
 - Arabic Helpers (Raycast Store)
+- App Cleaner (Raycast Store)
 
 ## Design detector
 

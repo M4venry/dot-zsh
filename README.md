@@ -28,11 +28,11 @@ The repo is split into:
    ```
 2. Keep this repo at a stable path (example):
    ```bash
-   git clone https://github.com/M4venry/dot-zsh ~/Code/Scripts/dot-zsh
+   git clone https://github.com/M4venry/dot-zsh ~/Code/dot-zsh
    ```
 3. Install the Homebrew side (see [What Goes Where](#what-goes-where)):
    ```bash
-   brew bundle --file ~/Code/Scripts/dot-zsh/Brewfile
+   brew bundle --file ~/Code/dot-zsh/Brewfile
    ```
 4. Install the standalone tools, which update themselves and are deliberately not in the Brewfile:
    ```bash
@@ -41,7 +41,7 @@ The repo is split into:
    ```
 5. Source all command layers in your `~/.zshrc`:
    ```bash
-   DOTZSH="$HOME/Code/Scripts/dot-zsh"
+   DOTZSH="$HOME/Code/dot-zsh"
    [ -f "$DOTZSH/.zsh_env" ] && source "$DOTZSH/.zsh_env"
    [ -f "$DOTZSH/.zsh_aliases" ] && source "$DOTZSH/.zsh_aliases"
    [ -f "$DOTZSH/.zsh_functions" ] && source "$DOTZSH/.zsh_functions"
@@ -54,18 +54,18 @@ The repo is split into:
 
 6. Ensure script files are executable:
    ```bash
-   chmod +x ~/Code/Scripts/dot-zsh/scripts/*.sh
+   chmod +x ~/Code/dot-zsh/scripts/*.sh
    ```
 7. Symlink the app configs you want (see [Linked App Configs](#linked-app-configs-configs)), then install mise's global tools. Example (`mise`):
    ```bash
    # Back up an existing config first; skip the mv on a fresh machine.
    mv ~/.config/mise ~/.config/mise.before-dot-zsh
-   ln -s "$HOME/Code/Scripts/dot-zsh/configs/mise" ~/.config/mise
+   ln -s "$HOME/Code/dot-zsh/configs/mise" ~/.config/mise
    mise install
    ```
 8. If you commit to your copy, turn on the secret scan (see [Keeping Secrets Out](#keeping-secrets-out)):
    ```bash
-   cd ~/Code/Scripts/dot-zsh && mise install && git config core.hooksPath .githooks
+   cd ~/Code/dot-zsh && mise install && git config core.hooksPath .githooks
    ```
 9. Reload shell:
    ```bash
@@ -242,7 +242,6 @@ Claude Code is the only agent harness this setup installs and configures. Only f
 
 - `configs/claude/`: `keybindings.json`, `CLAUDE.md`, `RTK.md`, `statusline-command.sh` and `themes/orca.json`, each symlinked back into `~/.claude`; `sync.sh` links the shared skills from `~/.agents/skills`.
 - `configs/orca/keybindings.json` -> `~/.orca/keybindings.json` (Orca re-reads it only after Settings -> Shortcuts -> Reload from disk).
-- `configs/mole/clean-list.txt` -> `~/.config/mole/clean-list.txt`.
 
 Never shared, even as `${NAME}` references: `~/.claude/settings.json` (Orca writes hook tokens into it), `~/.claude.json` (accounts, MCP servers and their tokens), MCP definitions of any kind, and `~/.zsh_secrets`. Also installed, not tracked: [rtk](https://github.com/rtk-ai/rtk) via `rtk init -g --auto-patch`.
 
@@ -271,7 +270,7 @@ Because the configs are symlinked, apps write straight into this repo, so a cred
 
 ## macOS App Stack
 
-The rest of my opinionated macOS setup. Everything is in the Brewfile except Orca, Hush, Claude Code, Caesium, ClipRelay, Scrawl, and Satsuma, which have no Homebrew cask (the Brewfile lists where to get them). Apps I uninstalled only to free disk space are parked in [ARCHIVE.md](ARCHIVE.md).
+The rest of my opinionated macOS setup. Everything is in the Brewfile except Orca, Hush, Claude Code, Caesium, Scrawl, Satsuma, and DiskTree, which have no Homebrew cask (the Brewfile lists where to get them). Apps I uninstalled only to free disk space are parked in [ARCHIVE.md](ARCHIVE.md).
 
 ### Essentials
 
@@ -286,6 +285,7 @@ The rest of my opinionated macOS setup. Everything is in the Brewfile except Orc
 - [Caffeine](https://intelliscapesolutions.com/apps/caffeine)
 - [Macshot](https://github.com/sw33tLie/macshot)
 - [Tailscale](https://tailscale.com/)
+- [Proton VPN](https://protonvpn.com/)
 - [Sloth](https://sveinbjorn.org/sloth)
 - [Helium](https://helium.computer/)
 - [FFmpeg](https://ffmpeg.org)
@@ -305,13 +305,10 @@ The rest of my opinionated macOS setup. Everything is in the Brewfile except Orc
 - [Scrawl](https://scrawl.kitlangton.com)
 - [HandBrake](https://handbrake.fr/)
 - [MacPacker](https://macpacker.app/)
-- [VLC](https://www.videolan.org/vlc/)
-- [PDFsam Basic](https://pdfsam.org/)
+- [IINA](https://iina.io/)
 - [Satsuma](https://github.com/justindurazzo/satsuma): right-click file converter, by Justin Durazzo, a macOS port of [Mandarina](https://github.com/JorgeFTS/Mandarina) by JorgeFTS
 - [PhotoCraft](https://getartcraft.com/apps/photocraft)
 - [Caesium Image Compressor](https://saerasoft.com/caesium)
-- [LocalSend](https://localsend.org/)
-- [ClipRelay](https://cliprelay.org)
 - [RustDesk](https://rustdesk.com/)
 
 ### Raycast Extensions
@@ -326,9 +323,7 @@ The rest of my opinionated macOS setup. Everything is in the Brewfile except Orc
 - Image Modification
 - QR Code Scanner
 - Brew
-- Mole
 - Kill Process
-- App Cleaner
 
 ### Development
 
