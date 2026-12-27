@@ -108,8 +108,6 @@ brew "sevenzip"    # RAR and 7z archives
 cask "libreoffice" # Word, Excel, PowerPoint
 
 # Local AI and agent tooling from third-party taps.
-tap "jundot/omlx", "https://github.com/jundot/omlx"
-brew "jundot/omlx/omlx" # LLM inference server for Apple Silicon
 tap "rtk-ai/tap"
 brew "rtk-ai/tap/rtk-oss" # command output filter for coding agents (then: rtk init -g --auto-patch)
 

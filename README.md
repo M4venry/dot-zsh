@@ -115,7 +115,6 @@ The rule: **Homebrew** for what the whole Mac shares, **mise** for language runt
 - [`nasm`](https://www.nasm.us): assembler some Rust crates' build scripts need.
 - Windows cross-builds (NSIS installers from macOS): [`llvm`](https://llvm.org) (`clang-cl`, `llvm-rc`, `llvm-ar`), [`lld`](https://lld.llvm.org) (`lld-link`), and [`makensis`](https://nsis.sourceforge.io), driven by [`cargo-xwin`](https://github.com/rust-cross/cargo-xwin), a cargo tool rather than a formula (`cargo install --locked --version 0.23.1 cargo-xwin`, the version the workspace's build docs pin). Homebrew keeps `llvm` off `PATH` so Apple's clang stays the default; build scripts prepend `brew --prefix llvm` themselves.
 - [`llama.cpp`](https://github.com/ggml-org/llama.cpp): local model provider (`llama-server`, `llama-cli`).
-- [`omlx`](https://github.com/jundot/omlx): LLM inference server for Apple Silicon.
 - [`rtk`](https://github.com/rtk-ai/rtk): condenses command output for coding agents.
 - [`ocrmypdf`](https://ocrmypdf.readthedocs.io) + [`tesseract`](https://github.com/tesseract-ocr/tesseract): OCR tooling for PDF fixtures and comparisons.
 - [`flyctl`](https://fly.io/docs/flyctl/): Fly.io deploys.
